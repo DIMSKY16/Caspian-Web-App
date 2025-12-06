@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produk Caspian - Premium Natural Hydration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1e3a8a;
+            --crystal-clear: #f0f9ff;
+            --aqua-teal: #0891b2;
+            --warm-gray: #6b7280;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #bae6fd 100%);
+            min-height: 100vh;
+        }
+        
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+        }
+        
+        .accent-text {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .product-card {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(30, 58, 138, 0.15);
+        }
+        
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary-blue), var(--aqua-teal));
+            color: white;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--aqua-teal));
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(30, 58, 138, 0.3);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s ease;
+        }
+        
+        .comparison-table {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="glass-nav fixed top-0 left-0 right-0 z-50 px-6 py-4 bg-white/70 backdrop-blur-md shadow">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <!-- Logo -->
+    <div class="flex items-center space-x-2">
+      <img src="a2.png" alt="Foto Profil" class="w-8 h-8 rounded-full object-cover">
+      <span class="hero-title text-2xl font-bold text-gray-800">Caspian</span>
+    </div>
+
+    <!-- Menu Desktop -->
+    <div class="hidden md:flex items-center space-x-8">
+      <a href="index.html" class="text-gray-700 hover:text-blue-600 transition-colors">Beranda</a>
+      <a href="products.html" class="text-gray-700 hover:text-blue-600 transition-colors">Produk</a>
+      <a href="contact.html" class="text-gray-700 hover:text-blue-600 transition-colors">Kontak</a>
+    </div>
+
+    <!-- Tombol Mobile -->
+    <button class="md:hidden text-gray-700" id="mobile-menu-btn">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Menu Mobile (awal disembunyikan) -->
+  <div id="mobile-menu" class="hidden md:hidden flex flex-col space-y-3 mt-4 px-4">
+    <a href="index.html" class="text-gray-700 hover:text-blue-600 transition-colors">Beranda</a>
+    <a href="products.html" class="text-gray-700 hover:text-blue-600 transition-colors">Produk</a>
+    <a href="contact.html" class="text-gray-700 hover:text-blue-600 transition-colors">Kontak</a>
+  </div>
+</nav>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+
+  btn.addEventListener('click', () => {
+    menu.classList.toggle('hidden');
+  });
+</script>
+
+    <!-- Header -->
+    <section class="pt-32 pb-16 px-6">
+        <div class="max-w-7xl mx-auto text-center">
+            <h1 class="hero-title text-5xl lg:text-6xl font-black text-gray-800 mb-6">
+                Produk <span class="text-blue-600">Caspian</span>
+            </h1>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                Pilih dari berbagai ukuran air mineral premium kami, dirancang untuk memenuhi setiap kebutuhan hidrasi Anda.
+            </p>
+        </div>
+    </section>
+
+    <!-- Product Filters -->
+    <section class="pb-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="filter-btn active px-6 py-3 rounded-full border-2 border-blue-600 text-blue-600 font-semibold" data-filter="all">
+                    Semua Produk
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full border-2 border-blue-600 text-blue-600 font-semibold" data-filter="small">
+                    Gelas
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full border-2 border-blue-600 text-blue-600 font-semibold" data-filter="medium">
+                    Botol
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full border-2 border-blue-600 text-blue-600 font-semibold" data-filter="large">
+                    Galon
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Grid -->
+    <section class="pb-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="product-grid">
+                <!-- 220ml Product -->
+                <div class="product-card rounded-2xl p-8 text-center fade-in" data-category="small">
+                    <div class="relative mb-6">
+                        <img src="220.jpg" alt="Caspian 220ml" class="w-32 h-48 mx-auto object-contain">
+                    </div>
+                    <h3 class="hero-title text-2xl font-bold text-gray-800 mb-2">Caspian 220ml</h3>
+                    <p class="text-gray-600 mb-4">Gelas praktis untuk kebutuhan sehari-hari dan acara khusus</p>
+                    <div class="text-3xl font-bold text-blue-600 mb-2">Rp 28.000</div>
+                    <p class="text-sm text-gray-500 mb-6">Rp 28.000 per dus (48 botol)</p>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-sm text-gray-600">Praktis & Portabel</span>
+                        </div>
+                        <div class="flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-sm text-gray-600">100% Daur Ulang</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 330ml Product -->
+                <div class="product-card rounded-2xl p-8 text-center fade-in" data-category="medium">
+                    <div class="relative mb-6">
+                        <img src="330.jpg" alt="Caspian 330ml" class="w-32 h-48 mx-auto object-contain">
+                        
+                    </div>
+                    <h3 class="hero-title text-2xl font-bold text-gray-800 mb-2">Caspian 330ml</h3>
+                    <p class="text-gray-600 mb-4">Ukuran ideal untuk aktivitas sehari - hari</p>
+                    <div class="text-3xl font-bold text-blue-600 mb-2">Rp 43.200</div>
+                    <p class="text-sm text-gray-500 mb-6">Rp 43.200 per dus (24 botol)</p>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-sm text-gray-600">Ergonomis & Anti Slip</span>
+                        </div>
+                        <div class="flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-sm text-gray-600">BPA Free</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 19L Gallon Product -->
+                <div class="product-card rounded-2xl p-8 text-center fade-in" data-category="large">
+                    <div class="relative mb-6">
+                        <img src="19L.jpg" alt="Caspian 19L" class="w-32 h-48 mx-auto object-contain">
+                        
+                    </div>
+                    <h3 class="hero-title text-2xl font-bold text-gray-800 mb-2">Caspian 19L</h3>
+                    <p class="text-gray-600 mb-4">Galon besar ekonomis untuk keluarga dan kantor</p>
+                    <div class="text-3xl font-bold text-blue-600 mb-2">Rp 20.000</div>
+                    <p class="text-sm text-gray-500 mb-6">per galon</p>
+                    <div class="space-y-3 mb-6">
+                        
+                        <div class="flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-sm text-gray-600">Handle Anti Slip</span>
+                        </div>
+                        <div class="flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-sm text-gray-600">Layanan Pengantaran</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Products -->
+
+
+                <div class="product-card rounded-2xl p-8 text-center fade-in" data-category="medium">
+                    <div class="relative mb-6">
+                        <img src="600.jpg" alt="Caspian Sport 330ml" class="w-32 h-48 mx-auto object-contain">
+                        
+                    </div>
+                    <h3 class="hero-title text-2xl font-bold text-gray-800 mb-2">Caspian 600ml</h3>
+                    <p class="text-gray-600 mb-4">Dengan Grip khusus untuk aktivitas intens</p>
+                    <div class="text-3xl font-bold text-blue-600 mb-2">Rp 60.000</div>
+                    <p class="text-sm text-gray-500 mb-6">Rp 60.000 per dus (24 botol)</p>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-sm text-gray-600">Ergonomis & Anti Slip</span>
+                        </div>
+                        <div class="flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-sm text-gray-600">BPA Free</span>
+                        </div>
+                        <div class="flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-sm text-gray-600">Grip Textured</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card rounded-2xl p-8 text-center fade-in" data-category="medium">
+                    <div class="relative mb-6">
+                        <img src="1500.jpg" alt="Caspian Sport 330ml" class="w-32 h-48 mx-auto object-contain">
+                        
+                    </div>
+                    <h3 class="hero-title text-2xl font-bold text-gray-800 mb-2">Caspian 1500ml</h3>
+                    <p class="text-gray-600 mb-4">Jumlah maksimal dalam Botol untuk memenuhi kebutuhan</p>
+                    <div class="text-3xl font-bold text-blue-600 mb-2">Rp 45.000</div>
+                    <p class="text-sm text-gray-500 mb-6">Rp 45.000 per pak (12 botol)</p>
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-sm text-gray-600">Jumlah Besar</span>
+                        </div>
+                        <div class="flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span class="text-sm text-gray-600">BPA Free</span>
+                        </div>
+                    </div>
+                </div>
+
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Comparison -->
+    <section class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="hero-title text-4xl lg:text-5xl font-bold text-gray-800 mb-6">
+                    Bandingkan Produk
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Temukan produk yang sesuai dengan kebutuhan Anda dengan membandingkan fitur dan spesifikasi.
+                </p>
+            </div>
+            
+            <div class="comparison-table rounded-3xl overflow-hidden fade-in">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gradient-to-r from-blue-600 to-cyan-500 text-white">
+                            <tr>
+                                <th class="px-6 py-4 text-left font-semibold">Fitur</th>
+                                <th class="px-6 py-4 text-center font-semibold">220ml</th>
+                                <th class="px-6 py-4 text-center font-semibold">330ml</th>
+                                <th class="px-6 py-4 text-center font-semibold">19L</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 font-semibold text-gray-800">Volume</td>
+                                <td class="px-6 py-4 text-center">220ml</td>
+                                <td class="px-6 py-4 text-center">330ml</td>
+                                <td class="px-6 py-4 text-center">19L</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 font-semibold text-gray-800">Material Botol</td>
+                                <td class="px-6 py-4 text-center">PET Food Grade</td>
+                                <td class="px-6 py-4 text-center">PET Food Grade</td>
+                                <td class="px-6 py-4 text-center">Polycarbonate</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 font-semibold text-gray-800">Kemasan per Dus</td>
+                                <td class="px-6 py-4 text-center">48 botol</td>
+                                <td class="px-6 py-4 text-center">24 botol</td>
+                                <td class="px-6 py-4 text-center">1 galon</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 font-semibold text-gray-800">Harga per Dus</td>
+                                <td class="px-6 py-4 text-center">Rp 28.000</td>
+                                <td class="px-6 py-4 text-center">Rp 43.200</td>
+                                <td class="px-6 py-4 text-center">-</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 font-semibold text-gray-800">Keunggulan</td>
+                                <td class="px-6 py-4 text-center text-sm">Praktis & Ekonomis</td>
+                                <td class="px-6 py-4 text-center text-sm">Ideal untuk Olahraga</td>
+                                <td class="px-6 py-4 text-center text-sm">Hemat untuk Keluarga</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 px-6">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="flex items-center justify-center space-x-2 mb-6">
+                <img src="a2.png" alt="Foto Profil" class="w-8 h-8 rounded-full object-cover">
+                <span class="hero-title text-2xl font-bold">Caspian Water</span>
+            </div>
+            <p class="text-gray-400 mb-6">© 2024 Caspian Water. All rights reserved. Premium Natural Hydration for Life.</p>
+            
+        </div>
+    </footer>
+
+    <script>
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            initProductFilters();
+            initScrollAnimations();
+            initButtonHandlers();
+        });
+
+        // Product filtering
+        function initProductFilters() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const productCards = document.querySelectorAll('.product-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+
+                    const filter = this.getAttribute('data-filter');
+
+                    productCards.forEach(card => {
+                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                            card.style.display = 'block';
+                            anime({
+                                targets: card,
+                                opacity: [0, 1],
+                                translateY: [30, 0],
+                                duration: 600,
+                                easing: 'easeOutQuad'
+                            });
+                        } else {
+                            anime({
+                                targets: card,
+                                opacity: [1, 0],
+                                translateY: [0, -30],
+                                duration: 300,
+                                easing: 'easeInQuad',
+                                complete: function() {
+                                    card.style.display = 'none';
+                                }
+                            });
+                        }
+                    });
+                });
+            });
+        }
+
+        // Scroll animations
+        function initScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Button handlers
+        function initButtonHandlers() {
+            document.addEventListener('click', function(e) {
+                if (e.target.matches('.btn-primary')) {
+                    e.preventDefault();
+                    showNotification('Produk ditambahkan ke keranjang! 🛒');
+                }
+            });
+        }
+
+        // Notification system
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-24 right-6 bg-blue-600 text-white px-6 py-4 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300';
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
